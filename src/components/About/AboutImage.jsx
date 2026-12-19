@@ -1,48 +1,69 @@
 import { motion } from "framer-motion";
-import hero from "../../assets/hero.png";
-import ankur2 from "../../assets/ankur2.png";
+import ankurCutout from "../../assets/ankur-cutout.png";
 
 const AboutImage = () => {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -80 }}
+      initial={{ opacity: 0, x: -60 }}
       whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.7 }}
       viewport={{ once: true }}
-      className="relative flex justify-center"
+      className="relative flex justify-center py-4"
     >
-      {/* Glow */}
-      <div className="absolute w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl"></div>
+      <div className="relative w-[300px] h-[360px] md:w-[370px] md:h-[430px]">
+        {/* Offset Editorial Accent Frame */}
+        <div
+          className="absolute inset-0 rounded-t-full rounded-b-3xl translate-x-3.5 translate-y-3.5 opacity-85"
+          style={{ backgroundColor: "var(--accent)" }}
+        />
 
-      {/* Image */}
-      <div className="relative w-[300px] h-[300px] md:w-[380px] md:h-[380px] rounded-3xl overflow-hidden border-2 border-cyan-400 shadow-[0_0_50px_rgba(34,211,238,0.4)]">
-<img
-  src={ankur2}
-  alt="Ankur Patel"
-  className="w-full h-full object-cover"
-/>
+        {/* Arch Portrait Stage */}
+        <div className="relative w-full h-full rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white bg-[#F8F8F8] shadow-[0_22px_55px_rgba(17,17,17,0.14)] flex items-end justify-center">
+          {/* Soft warm backdrop gradient inside arch */}
+          <div
+            className="absolute inset-0 opacity-75 pointer-events-none"
+            style={{
+              background: "linear-gradient(180deg, #FFFFFF 0%, #F4F4F5 65%, var(--bg-peach) 100%)",
+            }}
+          />
 
+          {/* Subtle dot texture */}
+          <div
+            className="absolute inset-0 opacity-[0.14] pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(#111111 1px, transparent 1px)",
+              backgroundSize: "16px 16px",
+            }}
+          />
+
+          {/* Transparent PNG Cutout */}
+          <img
+            src={ankurCutout}
+            alt="Ankur Patel"
+            className="relative z-10 w-[90%] h-[92%] object-contain object-bottom drop-shadow-[0_18px_28px_rgba(17,17,17,0.22)] transition duration-500 hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* Floating Experience Card */}
+        <motion.div
+          animate={{
+            y: [0, -8, 0],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+          }}
+          className="absolute -bottom-5 -right-3 sm:-right-6 z-20 bg-[#111111] text-white rounded-2xl px-6 py-4 shadow-xl border border-white/10"
+        >
+          <h3 className="text-2xl font-bold" style={{ color: "var(--accent)" }}>
+            1+
+          </h3>
+
+          <p className="text-gray-300 text-xs font-medium">
+            Years Learning MERN
+          </p>
+        </motion.div>
       </div>
-
-      {/* Experience Card */}
-      <motion.div
-        animate={{
-          y: [0, -10, 0],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-        }}
-        className="absolute -bottom-6 right-0 bg-[#0f172a] border border-cyan-500/20 backdrop-blur-xl rounded-2xl px-6 py-4 shadow-xl"
-      >
-        <h3 className="text-2xl font-bold text-cyan-400">
-          1+
-        </h3>
-
-        <p className="text-gray-300 text-sm">
-          Years Learning MERN
-        </p>
-      </motion.div>
     </motion.div>
   );
 };

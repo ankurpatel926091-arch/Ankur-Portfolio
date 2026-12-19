@@ -5,42 +5,39 @@ const CertificateCard = ({ certificate, onClick }) => {
   return (
     <motion.div
       whileHover={{
-        y: -10,
-        scale: 1.02,
-        rotateX: 5,
-        rotateY: -5,
+        y: -8,
       }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
       onClick={onClick}
-      className="group cursor-pointer overflow-hidden rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition-all duration-500"
+      className="group cursor-pointer overflow-hidden rounded-3xl border border-black/8 bg-white hover:border-black/20 shadow-sm hover:shadow-xl transition-all duration-300"
     >
       {/* Image */}
-
-      <div className="relative h-56 overflow-hidden">
-
+      <div className="relative h-56 overflow-hidden bg-[#EFEFEF]">
         <img
           src={certificate.image}
           alt={certificate.title}
-          className="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
         />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08111F] via-black/20 to-transparent"></div>
-
       </div>
 
       {/* Content */}
-
       <div className="p-6">
-
-        <h3 className="text-2xl font-bold text-white">
+        <h3 className="text-xl font-bold text-[#111111]">
           {certificate.title}
         </h3>
 
-        <p className="mt-2 text-cyan-400">
+        <p
+          className="mt-2 font-medium text-sm flex items-center gap-2"
+          style={{ color: "var(--accent-strong)" }}
+        >
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: "var(--accent)" }}
+          ></span>
           {certificate.issuer}
         </p>
 
-        <p className="mt-2 text-gray-400">
+        <p className="mt-1 text-xs text-[#6B7280] font-medium">
           {certificate.year}
         </p>
 
@@ -49,12 +46,11 @@ const CertificateCard = ({ certificate, onClick }) => {
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-semibold transition hover:bg-cyan-400"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#111111] text-white px-5 py-2.5 text-sm font-semibold transition hover:bg-[#27272A]"
         >
           View Certificate
-          <FaExternalLinkAlt />
+          <FaExternalLinkAlt className="text-xs" style={{ color: "var(--accent)" }} />
         </a>
-
       </div>
     </motion.div>
   );

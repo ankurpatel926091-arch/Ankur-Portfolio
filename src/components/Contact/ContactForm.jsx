@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { FaSpinner, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
 
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "c0ecd988-cfdf-4e23-9944-cfa4332eb163";
@@ -12,7 +13,7 @@ const ContactForm = () => {
   });
 
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
+  const [status, setStatus] = useState("idle");
   const [responseMessage, setResponseMessage] = useState("");
 
   const handleChange = (e) => {
@@ -96,24 +97,40 @@ const ContactForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <motion.form
+      initial={{ opacity: 0, x: 40 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+      onSubmit={handleSubmit}
+      className="space-y-5"
+      noValidate
+    >
       {/* Honeypot field for anti-spam */}
       <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
 
       {/* Success Alert Banner */}
       {status === "success" && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-center gap-3">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm flex items-center gap-3"
+        >
           <FaCheckCircle className="text-lg flex-shrink-0" />
           <span>{responseMessage}</span>
-        </div>
+        </motion.div>
       )}
 
       {/* Error Alert Banner */}
       {status === "error" && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm flex items-center gap-3">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3"
+        >
           <FaExclamationTriangle className="text-lg flex-shrink-0" />
           <span>{responseMessage}</span>
-        </div>
+        </motion.div>
       )}
 
       {/* Name Input */}
@@ -126,10 +143,10 @@ const ContactForm = () => {
           disabled={status === "loading"}
           placeholder="Your Name"
           className={`w-full rounded-xl border ${
-            errors.name ? "border-red-500/60" : "border-cyan-500/20 focus:border-cyan-400"
-          } bg-white/5 px-5 py-4 text-white outline-none transition disabled:opacity-50`}
+            errors.name ? "border-red-400" : "border-black/10 focus:border-[#111111]"
+          } bg-[#F8F8F8] px-5 py-3.5 text-[#111111] placeholder-[#9CA3AF] outline-none transition disabled:opacity-50`}
         />
-        {errors.name && <p className="mt-1 text-xs text-red-400 font-medium pl-1">{errors.name}</p>}
+        {errors.name && <p className="mt-1 text-xs text-red-600 font-medium pl-1">{errors.name}</p>}
       </div>
 
       {/* Email Input */}
@@ -142,10 +159,10 @@ const ContactForm = () => {
           disabled={status === "loading"}
           placeholder="Your Email"
           className={`w-full rounded-xl border ${
-            errors.email ? "border-red-500/60" : "border-cyan-500/20 focus:border-cyan-400"
-          } bg-white/5 px-5 py-4 text-white outline-none transition disabled:opacity-50`}
+            errors.email ? "border-red-400" : "border-black/10 focus:border-[#111111]"
+          } bg-[#F8F8F8] px-5 py-3.5 text-[#111111] placeholder-[#9CA3AF] outline-none transition disabled:opacity-50`}
         />
-        {errors.email && <p className="mt-1 text-xs text-red-400 font-medium pl-1">{errors.email}</p>}
+        {errors.email && <p className="mt-1 text-xs text-red-600 font-medium pl-1">{errors.email}</p>}
       </div>
 
       {/* Subject Input */}
@@ -158,33 +175,35 @@ const ContactForm = () => {
           disabled={status === "loading"}
           placeholder="Subject"
           className={`w-full rounded-xl border ${
-            errors.subject ? "border-red-500/60" : "border-cyan-500/20 focus:border-cyan-400"
-          } bg-white/5 px-5 py-4 text-white outline-none transition disabled:opacity-50`}
+            errors.subject ? "border-red-400" : "border-black/10 focus:border-[#111111]"
+          } bg-[#F8F8F8] px-5 py-3.5 text-[#111111] placeholder-[#9CA3AF] outline-none transition disabled:opacity-50`}
         />
-        {errors.subject && <p className="mt-1 text-xs text-red-400 font-medium pl-1">{errors.subject}</p>}
+        {errors.subject && <p className="mt-1 text-xs text-red-600 font-medium pl-1">{errors.subject}</p>}
       </div>
 
       {/* Message Textarea */}
       <div>
         <textarea
-          rows="6"
+          rows="5"
           name="message"
           value={formData.message}
           onChange={handleChange}
           disabled={status === "loading"}
           placeholder="Your Message"
           className={`w-full rounded-xl border ${
-            errors.message ? "border-red-500/60" : "border-cyan-500/20 focus:border-cyan-400"
-          } bg-white/5 px-5 py-4 text-white outline-none transition disabled:opacity-50`}
+            errors.message ? "border-red-400" : "border-black/10 focus:border-[#111111]"
+          } bg-[#F8F8F8] px-5 py-3.5 text-[#111111] placeholder-[#9CA3AF] outline-none transition disabled:opacity-50`}
         ></textarea>
-        {errors.message && <p className="mt-1 text-xs text-red-400 font-medium pl-1">{errors.message}</p>}
+        {errors.message && <p className="mt-1 text-xs text-red-600 font-medium pl-1">{errors.message}</p>}
       </div>
 
       {/* Submit Button */}
-      <button
+      <motion.button
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={status === "loading"}
-        className="rounded-xl bg-cyan-500 px-8 py-4 font-semibold text-slate-950 hover:bg-cyan-400 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full sm:w-auto rounded-xl bg-[#111111] px-8 py-4 font-semibold text-white hover:bg-[#27272A] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md text-sm"
       >
         {status === "loading" ? (
           <>
@@ -192,10 +211,10 @@ const ContactForm = () => {
             <span>Sending...</span>
           </>
         ) : (
-          <span>Send Message</span>
+          <span>Send Message ↗</span>
         )}
-      </button>
-    </form>
+      </motion.button>
+    </motion.form>
   );
 };
 

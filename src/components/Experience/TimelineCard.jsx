@@ -2,29 +2,50 @@ import { motion } from "framer-motion";
 
 const TimelineCard = ({
   year,
+  current,
   title,
   company,
   description,
 }) => {
   return (
     <motion.div
-      whileHover={{ y: -8 }}
-      transition={{ duration: .3 }}
-      className="relative rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-7"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25 }}
+      className={`relative rounded-2xl border p-7 transition-all duration-300 ${
+        current
+          ? "border-black/10 bg-white shadow-lg"
+          : "border-black/8 bg-[#EFEFEF] hover:bg-white shadow-2xs hover:shadow-lg"
+      }`}
     >
-      <span className="inline-block px-4 py-2 rounded-full bg-cyan-500/10 text-cyan-400 text-sm font-semibold">
-        {year}
-      </span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-block text-xs font-semibold text-[#6B7280] tracking-wide">
+          {year}
+        </span>
 
-      <h3 className="mt-5 text-2xl font-bold text-white">
-        {title}
-      </h3>
+        {current && (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111111] text-white text-[11px] font-semibold">
+            <span
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
+              style={{ backgroundColor: "var(--accent)" }}
+            ></span>
+            Currently Working
+          </span>
+        )}
+      </div>
 
-      <p className="text-cyan-300 mt-2">
+      <p className="mt-2.5 flex items-center gap-2 text-sm font-medium text-[#374151]">
+        <span
+          className="w-2 h-2 rounded-full shrink-0"
+          style={{ backgroundColor: "var(--accent)" }}
+        ></span>
         {company}
       </p>
 
-      <p className="mt-5 leading-8 text-gray-400">
+      <h3 className="mt-2 text-2xl font-bold text-[#111111]">
+        {title}
+      </h3>
+
+      <p className="mt-4 leading-7 text-[#52525B] text-sm md:text-base">
         {description}
       </p>
     </motion.div>

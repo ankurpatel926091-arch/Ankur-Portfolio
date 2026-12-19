@@ -44,29 +44,18 @@ const Cursor = () => {
   return (
     <motion.div
       animate={{
-        x: position.x - (hover ? 22 : 10),
-        y: position.y - (hover ? 22 : 10),
-        width: hover ? 44 : 20,
-        height: hover ? 44 : 20,
+        x: position.x - (hover ? 20 : 9),
+        y: position.y - (hover ? 20 : 9),
+        width: hover ? 40 : 18,
+        height: hover ? 40 : 18,
       }}
       transition={{
         type: "spring",
         stiffness: 500,
         damping: 30,
       }}
-      className="
-        fixed
-        top-0
-        left-0
-        rounded-full
-        bg-cyan-400/30
-        border
-        border-cyan-400
-        backdrop-blur-md
-        pointer-events-none
-        z-[99999]
-        shadow-[0_0_30px_rgba(34,211,238,0.7)]
-      "
+      className="fixed top-0 left-0 rounded-full border border-[#111111]/40 pointer-events-none z-[99999]"
+      style={{ backgroundColor: "var(--accent-soft)" }}
     />
   );
 };

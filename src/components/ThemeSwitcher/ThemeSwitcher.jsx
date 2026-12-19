@@ -2,42 +2,78 @@ import { useState, useEffect } from "react";
 import { HiColorSwatch } from "react-icons/hi";
 
 const themes = [
-  { id: "cyan", name: "Cyber Cyan", color: "#22d3ee", borderClass: "border-cyan-400" },
-  { id: "purple", name: "Neon Purple", color: "#a855f7", borderClass: "border-purple-400" },
-  { id: "emerald", name: "Emerald Tech", color: "#34d399", borderClass: "border-emerald-400" },
-  { id: "amber", name: "Sunset Gold", color: "#fbbf24", borderClass: "border-amber-400" }
+  {
+    id: "amber",
+    name: "Warm Peach",
+    color: "#F5A623",
+    peach: "#FFE8D4",
+    accent: "#F5A623",
+    accentStrong: "#D97706",
+    accentSoft: "rgba(245, 166, 35, 0.16)",
+  },
+  {
+    id: "coral",
+    name: "Soft Coral",
+    color: "#F97316",
+    peach: "#FFEDE0",
+    accent: "#F97316",
+    accentStrong: "#EA580C",
+    accentSoft: "rgba(249, 115, 22, 0.14)",
+  },
+  {
+    id: "sage",
+    name: "Mint Sage",
+    color: "#10B981",
+    peach: "#E6F7F0",
+    accent: "#10B981",
+    accentStrong: "#059669",
+    accentSoft: "rgba(16, 185, 129, 0.14)",
+  },
+  {
+    id: "cobalt",
+    name: "Crisp Cobalt",
+    color: "#3B82F6",
+    peach: "#E8F0FE",
+    accent: "#3B82F6",
+    accentStrong: "#2563EB",
+    accentSoft: "rgba(59, 130, 246, 0.14)",
+  },
 ];
 
 const ThemeSwitcher = () => {
   const [open, setOpen] = useState(false);
-  const [activeTheme, setActiveTheme] = useState("cyan");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("portfolio_theme") || "cyan";
-    applyTheme(savedTheme);
-  }, []);
+  const [activeTheme, setActiveTheme] = useState("amber");
 
   const applyTheme = (themeId) => {
-    setActiveTheme(themeId);
-    localStorage.setItem("portfolio_theme", themeId);
+    const selected = themes.find((t) => t.id === themeId) || themes[0];
+    setActiveTheme(selected.id);
+    localStorage.setItem("portfolio_theme", selected.id);
 
-    // Apply attribute to body / root element
-    document.documentElement.setAttribute("data-theme", themeId);
+    const root = document.documentElement.style;
+    root.setProperty("--bg-peach", selected.peach);
+    root.setProperty("--accent", selected.accent);
+    root.setProperty("--accent-strong", selected.accentStrong);
+    root.setProperty("--accent-soft", selected.accentSoft);
   };
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("portfolio_theme") || "amber";
+    applyTheme(savedTheme);
+  }, []);
 
   return (
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="p-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 transition-all flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(34,211,238,0.15)]"
-        title="Customize Color Theme"
+        className="p-2.5 rounded-xl bg-white hover:bg-[#EFEFEF] border border-black/10 text-[#111111] transition-all flex items-center justify-center cursor-pointer shadow-xs"
+        title="Customize Accent Theme"
       >
-        <HiColorSwatch className="text-xl" />
+        <HiColorSwatch className="text-xl" style={{ color: "var(--accent-strong)" }} />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-3 w-48 bg-[#0F172A] border border-cyan-500/30 rounded-xl shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-200">
-          <p className="text-xs font-semibold text-gray-400 mb-2 px-1">Accent Theme</p>
+        <div className="absolute right-0 mt-3 w-48 bg-white border border-black/10 rounded-xl shadow-xl p-3 z-50">
+          <p className="text-xs font-semibold text-[#6B7280] mb-2 px-1">Accent Theme</p>
           <div className="space-y-1.5">
             {themes.map((theme) => (
               <button
@@ -48,13 +84,13 @@ const ThemeSwitcher = () => {
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTheme === theme.id
-                    ? "bg-cyan-500/20 text-white font-bold border border-cyan-500/40"
-                    : "text-gray-300 hover:bg-gray-800"
+                    ? "bg-[#111111] text-white font-semibold"
+                    : "text-[#374151] hover:bg-[#F3F4F6]"
                 }`}
               >
                 <span>{theme.name}</span>
                 <span
-                  className="w-3.5 h-3.5 rounded-full shadow"
+                  className="w-3.5 h-3.5 rounded-full border border-black/10"
                   style={{ backgroundColor: theme.color }}
                 />
               </button>

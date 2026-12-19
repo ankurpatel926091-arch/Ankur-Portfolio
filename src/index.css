@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+:root {
+  --bg-base: #f8f8f8;
+  --bg-peach: #ffe8d4;
+  --bg-surface: #ffffff;
+  --bg-muted: #efefef;
+  --text-primary: #111111;
+  --text-secondary: #52525b;
+  --accent: #f5a623;
+  --accent-strong: #d97706;
+  --accent-soft: rgba(245, 166, 35, 0.16);
+  --border-subtle: rgba(17, 17, 17, 0.08);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,8 +20,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #0B1120;
-  color: white;
+  background: var(--bg-base);
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
 }
 
@@ -39,16 +52,16 @@ h5 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08111F;
+  background: var(--bg-muted);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #c4c4c9;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
+  background: var(--text-primary);
 }
 
 /* Hide scrollbar for CLI Chips */
@@ -58,17 +71,4 @@ h5 {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Theme accent overlays */
-[data-theme="purple"] {
-  filter: hue-rotate(60deg);
-}
-
-[data-theme="emerald"] {
-  filter: hue-rotate(290deg);
-}
-
-[data-theme="amber"] {
-  filter: hue-rotate(170deg);
 }

@@ -1,24 +1,19 @@
 const SkillsBackground = () => {
   return (
     <>
-      {/* Left Glow */}
-      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[140px]"></div>
-
-      {/* Right Glow */}
-      <div className="absolute bottom-0 -right-40 w-[550px] h-[550px] rounded-full bg-blue-500/10 blur-[160px]"></div>
-
-      {/* Center Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-purple-500/10 blur-[120px]"></div>
-
-      {/* Grid */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute -top-40 -right-40 w-[450px] h-[450px] rounded-full blur-[140px] opacity-40 pointer-events-none"
+        style={{ backgroundColor: "var(--bg-peach)" }}
+      ></div>
+
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(to right, white 1px, transparent 1px),
-            linear-gradient(to bottom, white 1px, transparent 1px)
+            linear-gradient(to right, #111111 1px, transparent 1px),
+            linear-gradient(to bottom, #111111 1px, transparent 1px)
           `,
-          backgroundSize: "60px 60px",
+          backgroundSize: "64px 64px",
         }}
       />
     </>

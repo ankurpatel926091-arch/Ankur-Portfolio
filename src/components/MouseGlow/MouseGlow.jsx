@@ -25,8 +25,8 @@ const MouseGlow = () => {
   return (
     <motion.div
       animate={{
-        x: position.x - 200,
-        y: position.y - 200,
+        x: position.x - 180,
+        y: position.y - 180,
       }}
       transition={{
         type: "spring",
@@ -34,18 +34,8 @@ const MouseGlow = () => {
         damping: 20,
         mass: 0.5,
       }}
-      className="
-        fixed
-        top-0
-        left-0
-        w-[400px]
-        h-[400px]
-        rounded-full
-        pointer-events-none
-        z-0
-        bg-cyan-400/10
-        blur-[120px]
-      "
+      className="fixed top-0 left-0 w-[360px] h-[360px] rounded-full pointer-events-none z-0 blur-[120px] opacity-40"
+      style={{ backgroundColor: "var(--accent-soft)" }}
     />
   );
 };

@@ -4,17 +4,16 @@ const StatsCard = ({ number, title }) => {
   return (
     <motion.div
       whileHover={{
-        y: -8,
-        scale: 1.05,
+        y: -5,
       }}
-      transition={{ duration: 0.3 }}
-      className="rounded-2xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-6 text-center shadow-xl"
+      transition={{ duration: 0.25 }}
+      className="rounded-2xl border border-black/8 bg-white p-5 text-center shadow-xs"
     >
-      <h2 className="text-3xl md:text-4xl font-bold text-cyan-400">
+      <h2 className="text-3xl font-bold text-[#111111]">
         {number}
       </h2>
 
-      <p className="mt-2 text-gray-300">
+      <p className="mt-1.5 text-xs font-medium text-[#52525B]">
         {title}
       </p>
     </motion.div>

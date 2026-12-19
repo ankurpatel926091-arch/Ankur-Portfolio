@@ -65,7 +65,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-1.5 py-1">
-              <p className="text-cyan-400 font-semibold">Available Commands:</p>
+              <p className="text-amber-400 font-semibold">Available Commands:</p>
               {COMMANDS_LIST.map((item) => (
                 <div key={item.cmd} className="grid grid-cols-[110px_1fr] gap-2 text-xs sm:text-sm">
                   <span className="text-green-400 font-mono font-bold">{item.cmd}</span>
@@ -83,7 +83,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-1 text-gray-300 text-xs sm:text-sm">
-              <p className="text-cyan-300 font-bold">👋 Hi, I&apos;m Ankur Patel!</p>
+              <p className="text-amber-300 font-bold">👋 Hi, I&apos;m Ankur Patel!</p>
               <p>🚀 <strong className="text-white">Full Stack MERN Developer</strong> based in Lucknow, Uttar Pradesh.</p>
               <p>💡 I specialize in designing and developing fast, responsive, and scalable web applications using React, Node.js, Express, and MongoDB.</p>
               <p>🎯 Passionate about clean code, UI/UX perfection, and building full-stack solutions.</p>
@@ -97,7 +97,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-2 text-xs sm:text-sm">
-              <p className="text-cyan-400 font-bold">🛠 Technical Stack &amp; Skills:</p>
+              <p className="text-amber-400 font-bold">🛠 Technical Stack &amp; Skills:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-300">
                 <div><span className="text-green-400 font-semibold">Frontend:</span> React.js, JavaScript (ES6+), Tailwind CSS, Framer Motion, HTML5, CSS3</div>
                 <div><span className="text-green-400 font-semibold">Backend:</span> Node.js, Express.js, RESTful APIs, JWT Auth</div>
@@ -114,9 +114,9 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-2.5 text-xs sm:text-sm">
-              <p className="text-cyan-400 font-bold">📁 Featured Projects:</p>
+              <p className="text-amber-400 font-bold">📁 Featured Projects:</p>
               <div className="space-y-2">
-                <div className="border-l-2 border-cyan-400 pl-3">
+                <div className="border-l-2 border-amber-400 pl-3">
                   <p className="text-white font-semibold">1. MERN E-Commerce Platform</p>
                   <p className="text-gray-400">Full stack store with auth, admin dashboard &amp; stripe payments.</p>
                 </div>
@@ -140,13 +140,13 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-2 text-xs sm:text-sm">
-              <p className="text-cyan-400 font-bold">📄 Resume Document Loaded:</p>
+              <p className="text-amber-400 font-bold">📄 Resume Document Loaded:</p>
               <p className="text-gray-300">Opening in-browser interactive PDF reader...</p>
               <button
                 onClick={() => {
                   if (onOpenResume) onOpenResume();
                 }}
-                className="px-3 py-1.5 rounded bg-cyan-500 text-black font-bold text-xs hover:bg-cyan-400 transition cursor-pointer"
+                className="px-3 py-1.5 rounded bg-amber-400 text-black font-bold text-xs hover:bg-amber-300 transition cursor-pointer"
               >
                 Click here to view PDF Resume
               </button>
@@ -163,9 +163,9 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-1.5 text-xs sm:text-sm text-gray-300">
-              <p className="text-cyan-400 font-bold">🐙 GitHub Profile Info:</p>
+              <p className="text-amber-400 font-bold">🐙 GitHub Profile Info:</p>
               <p>Username: <span className="text-white font-mono">ankurpatel926091-arch</span></p>
-              <p>Profile URL: <a href="https://github.com/ankurpatel926091-arch" target="_blank" rel="noreferrer" className="text-cyan-300 underline">https://github.com/ankurpatel926091-arch</a></p>
+              <p>Profile URL: <a href="https://github.com/ankurpatel926091-arch" target="_blank" rel="noreferrer" className="text-amber-300 underline">https://github.com/ankurpatel926091-arch</a></p>
             </div>
           ),
         });
@@ -176,8 +176,13 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-2 text-xs sm:text-sm">
-              <p className="text-cyan-400 font-bold">💼 Experience &amp; Training:</p>
+              <p className="text-amber-400 font-bold">💼 Experience &amp; Training:</p>
               <div className="space-y-2">
+                <div>
+                  <p className="text-white font-semibold">🚀 MERN Stack Developer (Present)</p>
+                  <p className="text-gray-400 text-xs">Code Crafter Web Solution</p>
+                  <p className="text-gray-300">Currently working as a MERN Stack Developer building full-stack web apps, REST APIs, and responsive UIs.</p>
+                </div>
                 <div>
                   <p className="text-white font-semibold">💻 Web Development Intern / Trainee</p>
                   <p className="text-gray-400 text-xs">Softpro India &amp; DigiCoder Structure Pvt. Ltd.</p>
@@ -194,7 +199,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-1.5 text-xs sm:text-sm">
-              <p className="text-cyan-400 font-bold">📜 Certifications:</p>
+              <p className="text-amber-400 font-bold">📜 Certifications:</p>
               <ul className="list-disc list-inside text-gray-300 space-y-1">
                 <li><span className="text-white font-semibold">Softpro India</span> - Web Development Certification</li>
                 <li><span className="text-white font-semibold">DigiCoder Structure</span> - MERN Stack Training</li>
@@ -210,9 +215,9 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           type: "output",
           text: (
             <div className="space-y-1.5 text-xs sm:text-sm text-gray-300">
-              <p className="text-cyan-400 font-bold">📞 Contact Information:</p>
-              <p>📧 Email: <a href="mailto:ankurpatel926091@gmail.com" className="text-cyan-300 underline">ankurpatel926091@gmail.com</a></p>
-              <p>📱 Phone: <a href="tel:+919198370285" className="text-cyan-300 underline">+91 9198370285</a></p>
+              <p className="text-amber-400 font-bold">📞 Contact Information:</p>
+              <p>📧 Email: <a href="mailto:ankurpatel926091@gmail.com" className="text-amber-300 underline">ankurpatel926091@gmail.com</a></p>
+              <p>📱 Phone: <a href="tel:+919198370285" className="text-amber-300 underline">+91 9198370285</a></p>
               <p>📍 Location: Lucknow, Uttar Pradesh, India</p>
             </div>
           ),
@@ -223,7 +228,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
         newHistory.push({
           type: "output",
           text: (
-            <div className="p-3 rounded-lg bg-cyan-950/40 border border-cyan-400/30 text-xs sm:text-sm space-y-2">
+            <div className="p-3 rounded-lg bg-white/5 border border-amber-400/30 text-xs sm:text-sm space-y-2">
               <p className="text-green-400 font-bold flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
                 Status: AVAILABLE FOR FREELANCE &amp; FULL-TIME ROLES!
@@ -231,7 +236,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
               <div className="flex gap-3 pt-1">
                 <a
                   href="mailto:ankurpatel926091@gmail.com?subject=Hiring%20Inquiry%20for%20Ankur%20Patel"
-                  className="px-3 py-1.5 rounded-md bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs transition"
+                  className="px-3 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition"
                 >
                   ✉️ Send Hiring Email
                 </a>
@@ -274,7 +279,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
             type: "error",
             text: (
               <p className="text-red-400">
-                Command not recognized: &apos;<span className="text-white">{cmdText}</span>&apos;. Type &apos;<span className="text-cyan-400 underline">help</span>&apos; for valid commands.
+                Command not recognized: &apos;<span className="text-white">{cmdText}</span>&apos;. Type &apos;<span className="text-amber-400 underline">help</span>&apos; for valid commands.
               </p>
             ),
           });
@@ -316,11 +321,11 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
         className={`
           w-full
           ${isMaximized ? "max-w-7xl h-[92vh]" : "max-w-3xl h-[560px] max-h-[85vh]"}
-          bg-[#0A1220]/95
+          bg-[#141416]
           border
-          border-cyan-500/30
+          border-white/15
           rounded-2xl
-          shadow-[0_0_50px_rgba(34,211,238,0.2)]
+          shadow-[0_0_50px_rgba(245,166,35,0.12)]
           flex
           flex-col
           overflow-hidden
@@ -329,13 +334,13 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
         `}
       >
         {/* Terminal Header Bar */}
-        <div className="px-4 py-3 bg-[#060B14] border-b border-white/10 flex items-center justify-between select-none">
+        <div className="px-4 py-3 bg-[#0C0C0E] border-b border-white/10 flex items-center justify-between select-none">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-red-500/80 cursor-pointer hover:bg-red-500" onClick={onClose}></span>
             <span className="w-3 h-3 rounded-full bg-yellow-500/80 cursor-pointer hover:bg-yellow-500" onClick={() => setHistory([])}></span>
             <span className="w-3 h-3 rounded-full bg-green-500/80 cursor-pointer hover:bg-green-500" onClick={() => setIsMaximized(!isMaximized)}></span>
             <span className="ml-3 text-xs font-mono text-gray-400 flex items-center gap-1.5">
-              <HiTerminal className="text-cyan-400 text-sm" />
+              <HiTerminal className="text-amber-400 text-sm" />
               ankur@portfolio:~ (zsh)
             </span>
           </div>
@@ -359,7 +364,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
         </div>
 
         {/* Terminal Quick Command Chips */}
-        <div className="px-4 py-2 bg-[#08101C] border-b border-white/5 flex items-center gap-2 overflow-x-auto no-scrollbar select-none">
+        <div className="px-4 py-2 bg-[#1A1A1D] border-b border-white/5 flex items-center gap-2 overflow-x-auto no-scrollbar select-none">
           <span className="text-[11px] text-gray-500 font-mono shrink-0">Quick run:</span>
           {COMMANDS_LIST.map((item) => (
             <button
@@ -369,12 +374,12 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
                 px-2.5
                 py-1
                 rounded-md
-                bg-cyan-950/60
-                hover:bg-cyan-500/20
+                bg-white/5
+                hover:bg-amber-400/20
                 border
-                border-cyan-500/20
-                text-cyan-300
-                hover:text-cyan-200
+                border-white/10
+                text-amber-300
+                hover:text-amber-200
                 text-xs
                 font-mono
                 transition
@@ -395,7 +400,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
           {history.map((item, idx) => (
             <div key={idx}>
               {item.type === "banner" && (
-                <pre className="text-cyan-400 font-bold overflow-x-auto text-[10px] sm:text-xs leading-none mb-3">
+                <pre className="text-amber-400 font-bold overflow-x-auto text-[10px] sm:text-xs leading-none mb-3">
                   {item.text}
                 </pre>
               )}
@@ -429,13 +434,13 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
               className="
                 flex-1
                 bg-transparent
-                text-cyan-200
+                text-amber-200
                 font-mono
                 text-xs
                 sm:text-sm
                 outline-none
                 border-none
-                caret-cyan-400
+                caret-amber-400
               "
               placeholder="Type command here..."
               autoFocus
@@ -446,7 +451,7 @@ const TerminalModal = ({ isOpen, onClose, onOpenResume }) => {
         </div>
 
         {/* Terminal Footer */}
-        <div className="px-4 py-2 bg-[#060B14] border-t border-white/10 flex items-center justify-between text-[11px] text-gray-500 font-mono select-none">
+        <div className="px-4 py-2 bg-[#0C0C0E] border-t border-white/10 flex items-center justify-between text-[11px] text-gray-500 font-mono select-none">
           <span>Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-gray-300">Esc</kbd> to close</span>
           <span>Tip: Use ↑ / ↓ keys for command history</span>
         </div>

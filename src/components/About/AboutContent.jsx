@@ -12,13 +12,16 @@ const AboutContent = () => {
     >
       {/* Heading */}
       <div>
-        <span className="text-cyan-400 uppercase tracking-[4px] font-semibold">
+        <span
+          className="uppercase tracking-[4px] font-semibold text-xs"
+          style={{ color: "var(--accent-strong)" }}
+        >
           About Me
         </span>
 
-        <h2 className="mt-4 text-4xl md:text-5xl font-bold text-white">
+        <h2 className="mt-3 text-3xl md:text-5xl font-bold text-[#111111]">
           Passionate{" "}
-          <span className="text-cyan-400">
+          <span style={{ color: "var(--accent-strong)" }}>
             MERN Stack
           </span>{" "}
           Developer
@@ -26,93 +29,58 @@ const AboutContent = () => {
       </div>
 
       {/* Description */}
-      <p className="text-gray-400 leading-8 text-lg">
-        Hi, I'm <span className="text-white font-semibold">Ankur Patel</span>,
+      <p className="text-[#52525B] leading-8 text-base md:text-lg">
+        Hi, I&apos;m <span className="text-[#111111] font-semibold">Ankur Patel</span>,
         a passionate Full Stack MERN Developer from Lucknow.
-
         I love building modern, responsive and scalable web applications
         using React, Node.js, Express and MongoDB.
-
         My focus is to create clean UI, smooth user experience and
         production-ready applications.
       </p>
 
       {/* Information */}
-      <div className="grid sm:grid-cols-2 gap-6">
-
-        <div className="rounded-2xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-5">
-          <h3 className="text-cyan-400 font-semibold mb-2">
-            🎓 Education
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div className="rounded-2xl border border-black/8 bg-white p-5 shadow-xs">
+          <h3 className="text-[#111111] font-semibold mb-1.5 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent)" }}></span>
+            Education
           </h3>
-
-          <p className="text-gray-300">
-            B.Tech (Computer Science)
-          </p>
-
-          <p className="text-gray-500 text-sm">
-            BSSITM, Lucknow
-          </p>
+          <p className="text-[#111111] font-medium text-sm">B.Tech (Computer Science)</p>
+          <p className="text-[#6B7280] text-xs mt-1">BSSITM, Lucknow</p>
         </div>
 
-        <div className="rounded-2xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-5">
-          <h3 className="text-cyan-400 font-semibold mb-2">
-            💼 Internship
+        <div className="rounded-2xl border border-black/8 bg-white p-5 shadow-xs">
+          <h3 className="text-[#111111] font-semibold mb-1.5 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent)" }}></span>
+            Current Role
           </h3>
-
-          <p className="text-gray-300">
-            Full Stack MERN Developer
-          </p>
-
-          <p className="text-gray-500 text-sm">
-            DigiCoder Technologies
-          </p>
+          <p className="text-[#111111] font-medium text-sm">MERN Stack Developer</p>
+          <p className="text-[#6B7280] text-xs mt-1">Code Crafter Web Solution</p>
         </div>
 
-        <div className="rounded-2xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-5">
-          <h3 className="text-cyan-400 font-semibold mb-2">
-            📍 Location
+        <div className="rounded-2xl border border-black/8 bg-white p-5 shadow-xs">
+          <h3 className="text-[#111111] font-semibold mb-1.5 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent)" }}></span>
+            Location
           </h3>
-
-          <p className="text-gray-300">
-            Lucknow, Uttar Pradesh
-          </p>
+          <p className="text-[#111111] font-medium text-sm">Lucknow, Uttar Pradesh</p>
         </div>
 
-        <div className="rounded-2xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-5">
-          <h3 className="text-cyan-400 font-semibold mb-2">
-            🚀 Available For
+        <div className="rounded-2xl border border-black/8 bg-white p-5 shadow-xs">
+          <h3 className="text-[#111111] font-semibold mb-1.5 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent)" }}></span>
+            Available For
           </h3>
-
-          <p className="text-gray-300">
-            Full Time • Internship • Freelance
-          </p>
+          <p className="text-[#111111] font-medium text-sm">Full Time • Internship • Freelance</p>
         </div>
-
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-
-        <StatsCard
-          number="10+"
-          title="Projects"
-        />
-
-        <StatsCard
-          number="1+"
-          title="Experience"
-        />
-
-        <StatsCard
-          number="15+"
-          title="Technologies"
-        />
-
-        <StatsCard
-          number="100%"
-          title="Responsive"
-        />
-
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatsCard number="10+" title="Projects" />
+        <StatsCard number="1+" title="Experience" />
+        <StatsCard number="15+" title="Technologies" />
+        <StatsCard number="100%" title="Responsive" />
       </div>
     </motion.div>
   );

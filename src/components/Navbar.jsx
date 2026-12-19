@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { HiMenuAlt3, HiX, HiTerminal, HiDocumentText } from "react-icons/hi";
 import { Link } from "react-scroll";
+import { motion, AnimatePresence } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher/ThemeSwitcher";
 
 const navLinks = [
@@ -29,22 +30,29 @@ const Navbar = ({ onOpenTerminal, onOpenResume }) => {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-[#08111F]/85 backdrop-blur-2xl border-b border-cyan-500/10 shadow-lg py-1"
+          ? "bg-[#F8F8F8]/90 backdrop-blur-xl border-b border-black/8 shadow-xs py-1"
           : "bg-transparent py-2"
       }`}
     >
       <div className="max-w-7xl mx-auto h-20 px-6 lg:px-10 flex items-center justify-between">
         {/* Logo */}
-        <h1 className="text-3xl font-extrabold cursor-pointer select-none">
-          <span className="text-cyan-400">Ankur</span>
-          <span className="text-white">.</span>
-        </h1>
+        <motion.h1
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          className="text-3xl font-extrabold cursor-pointer select-none tracking-tight"
+        >
+          <span className="text-[#111111]">Ankur</span>
+          <span style={{ color: "var(--accent)" }}>.</span>
+        </motion.h1>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1.5">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((item) => (
             <Link
               key={item.to}
@@ -63,182 +71,130 @@ const Navbar = ({ onOpenTerminal, onOpenResume }) => {
                 text-sm
                 font-medium
                 transition-all
-                duration-300
+                duration-200
                 ${
                   active === item.to
-                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_20px_rgba(34,211,238,.25)]"
-                    : "text-gray-300 hover:text-cyan-400 hover:bg-white/5"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "text-[#52525B] hover:text-[#111111] hover:bg-black/5"
                 }
               `}
             >
               {item.name}
-              {active === item.to && (
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              )}
             </Link>
           ))}
         </nav>
 
         {/* Action Buttons: CLI + Theme + Resume */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5">
           <ThemeSwitcher />
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.96 }}
             onClick={onOpenTerminal}
-            className="
-              flex
-              items-center
-              gap-2
-              px-3.5
-              py-2.5
-              rounded-xl
-              bg-cyan-950/40
-              hover:bg-cyan-500/15
-              border
-              border-cyan-500/40
-              hover:border-cyan-400
-              text-cyan-300
-              hover:text-cyan-200
-              transition-all
-              duration-300
-              font-mono
-              text-xs
-              font-semibold
-              shadow-[0_0_15px_rgba(34,211,238,0.15)]
-              cursor-pointer
-            "
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#EFEFEF] border border-black/10 text-[#111111] transition-colors duration-200 font-mono text-xs font-semibold shadow-xs cursor-pointer"
             title="Open Interactive Developer CLI"
           >
-            <HiTerminal className="text-base text-cyan-400" />
+            <HiTerminal className="text-base" style={{ color: "var(--accent-strong)" }} />
             <span>&gt;_ CLI</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.96 }}
             onClick={onOpenResume}
-            className="
-              flex
-              items-center
-              gap-2
-              px-4
-              py-2.5
-              rounded-xl
-              bg-cyan-500
-              hover:bg-cyan-400
-              text-black
-              hover:scale-105
-              transition
-              font-semibold
-              text-xs
-              shadow-[0_0_20px_rgba(34,211,238,.35)]
-              cursor-pointer
-            "
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white transition-colors font-semibold text-xs shadow-sm cursor-pointer"
           >
-            <HiDocumentText className="text-base" />
+            <HiDocumentText className="text-base" style={{ color: "var(--accent)" }} />
             <span>Resume</span>
-          </button>
+          </motion.button>
         </div>
 
         {/* Mobile Buttons */}
         <div className="flex items-center gap-3 lg:hidden">
           <ThemeSwitcher />
-          <button
+          <motion.button
+            whileTap={{ scale: 0.9 }}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-3xl text-white p-1"
+            className="text-3xl text-[#111111] p-1"
           >
             {menuOpen ? <HiX /> : <HiMenuAlt3 />}
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
-      <div
-        className={`lg:hidden overflow-hidden transition-all duration-500 ${
-          menuOpen ? "max-h-[600px]" : "max-h-0"
-        }`}
-      >
-        <div className="bg-[#08111F]/95 backdrop-blur-2xl flex flex-col items-center gap-3 py-6 px-6 border-b border-cyan-500/10">
-          {navLinks.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              smooth={true}
-              duration={600}
-              spy={true}
-              offset={-80}
-              onSetActive={() => setActive(item.to)}
-              onClick={() => setMenuOpen(false)}
-              className={`
-                px-6
-                py-2
-                rounded-full
-                cursor-pointer
-                text-sm
-                transition-all
-                duration-300
-                ${
-                  active === item.to
-                    ? "bg-cyan-500 text-black font-semibold"
-                    : "text-gray-300 hover:text-cyan-400"
-                }
-              `}
-            >
-              {item.name}
-            </Link>
-          ))}
+      {/* Mobile Dropdown Menu with AnimatePresence */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+            className="lg:hidden overflow-hidden bg-[#F8F8F8]/95 backdrop-blur-xl border-b border-black/10 shadow-lg"
+          >
+            <div className="flex flex-col items-center gap-2.5 py-6 px-6">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  smooth={true}
+                  duration={600}
+                  spy={true}
+                  offset={-80}
+                  onSetActive={() => setActive(item.to)}
+                  onClick={() => setMenuOpen(false)}
+                  className={`
+                    px-6
+                    py-2
+                    rounded-full
+                    cursor-pointer
+                    text-sm
+                    transition-all
+                    duration-200
+                    ${
+                      active === item.to
+                        ? "bg-[#111111] text-white font-semibold"
+                        : "text-[#52525B] hover:text-[#111111]"
+                    }
+                  `}
+                >
+                  {item.name}
+                </Link>
+              ))}
 
-          <div className="w-full h-px bg-white/10 my-2"></div>
+              <div className="w-full h-px bg-black/10 my-2"></div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 w-full">
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenTerminal();
-              }}
-              className="
-                flex
-                items-center
-                gap-2
-                px-4
-                py-2.5
-                rounded-xl
-                bg-cyan-950/60
-                border
-                border-cyan-500/40
-                text-cyan-300
-                font-mono
-                text-xs
-                font-semibold
-              "
-            >
-              <HiTerminal className="text-base text-cyan-400" />
-              <span>Open CLI</span>
-            </button>
+              <div className="flex flex-wrap items-center justify-center gap-3 w-full">
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenTerminal();
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-black/10 text-[#111111] font-mono text-xs font-semibold"
+                >
+                  <HiTerminal className="text-base" style={{ color: "var(--accent-strong)" }} />
+                  <span>Open CLI</span>
+                </motion.button>
 
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenResume();
-              }}
-              className="
-                flex
-                items-center
-                gap-2
-                px-4
-                py-2.5
-                rounded-xl
-                bg-cyan-500
-                text-black
-                font-semibold
-                text-xs
-              "
-            >
-              <HiDocumentText className="text-base" />
-              <span>View Resume</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenResume();
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111111] text-white font-semibold text-xs"
+                >
+                  <HiDocumentText className="text-base" style={{ color: "var(--accent)" }} />
+                  <span>View Resume</span>
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 

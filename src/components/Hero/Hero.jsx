@@ -6,7 +6,7 @@ const Hero = ({ onOpenResume }) => {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[#08111F] text-white flex items-center"
+      className="relative min-h-screen overflow-hidden bg-[var(--bg-base)] text-[#111111] flex items-center pt-16"
     >
       {/* Background */}
       <HeroBackground />
@@ -24,12 +24,15 @@ const Hero = ({ onOpenResume }) => {
 
       {/* Scroll Indicator */}
       <div className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center z-20">
-        <span className="text-sm text-gray-400 mb-3 tracking-widest uppercase">
+        <span className="text-xs text-[#6B7280] mb-2.5 tracking-widest uppercase font-medium">
           Scroll
         </span>
 
-        <div className="w-7 h-12 rounded-full border-2 border-cyan-400 flex justify-center">
-          <div className="w-2 h-2 bg-cyan-400 rounded-full mt-2 animate-bounce"></div>
+        <div className="w-6 h-11 rounded-full border-2 border-[#111111]/30 flex justify-center">
+          <div
+            className="w-1.5 h-2 rounded-full mt-2 animate-bounce"
+            style={{ backgroundColor: "var(--accent-strong)" }}
+          ></div>
         </div>
       </div>
     </section>

@@ -2,14 +2,13 @@ import SkillCard from "./SkillCard";
 
 const SkillCategory = ({ title, skills }) => {
   return (
-    <div className="mb-16">
-
-      <h2 className="text-3xl font-bold text-cyan-400 mb-8">
+    <div className="mb-12">
+      <h2 className="text-2xl md:text-3xl font-bold text-[#111111] mb-6 flex items-center gap-2.5">
+        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "var(--accent)" }}></span>
         {title}
       </h2>
 
-      <div className="grid md:grid-cols-2 gap-6">
-
+      <div className="grid md:grid-cols-2 gap-5">
         {skills.map((skill, index) => (
           <SkillCard
             key={index}
@@ -18,9 +17,7 @@ const SkillCategory = ({ title, skills }) => {
             level={skill.level}
           />
         ))}
-
       </div>
-
     </div>
   );
 };

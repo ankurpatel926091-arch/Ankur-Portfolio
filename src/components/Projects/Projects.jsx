@@ -55,19 +55,16 @@ const Projects = () => {
 
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage) || 1;
 
-  // Reset to slide 0 when filter or search changes
   useEffect(() => {
     setCurrentIndex(0);
   }, [selectedCategory, searchQuery, itemsPerPage]);
 
-  // Ensure currentIndex stays within bounds
   useEffect(() => {
     if (currentIndex >= totalPages && totalPages > 0) {
       setCurrentIndex(totalPages - 1);
     }
   }, [totalPages, currentIndex]);
 
-  // Auto rotate slides every 3 seconds (pause on hover or modal open)
   useEffect(() => {
     if (totalPages <= 1 || isPaused || isOpen) return;
 
@@ -127,7 +124,8 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative py-24 bg-[#08111F] overflow-hidden text-white"
+      className="relative py-24 overflow-hidden text-[#111111]"
+      style={{ backgroundColor: "var(--bg-peach)" }}
     >
       {/* Background */}
       <ProjectsBackground />
@@ -135,21 +133,31 @@ const Projects = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <span className="uppercase tracking-[5px] text-cyan-400 font-semibold">
-            My Work
+          <span
+            className="uppercase tracking-[4px] font-semibold text-xs"
+            style={{ color: "var(--accent-strong)" }}
+          >
+            Portfolio
           </span>
 
-          <h2 className="mt-4 text-4xl md:text-5xl xl:text-6xl font-bold">
-            Featured <span className="text-cyan-400">Projects</span>
+          <h2 className="mt-3 text-4xl md:text-5xl xl:text-6xl font-bold text-[#111111]">
+            <span className="relative inline-block">
+              <span
+                className="absolute -left-2.5 top-1 w-9 h-9 md:w-11 md:h-11 rounded-full -z-10"
+                style={{ backgroundColor: "var(--accent)" }}
+              ></span>
+              My
+            </span>{" "}
+            Recent Projects
           </h2>
 
-          <p className="mt-5 max-w-3xl mx-auto text-gray-400 leading-relaxed">
+          <p className="mt-5 max-w-3xl mx-auto text-[#52525B] leading-relaxed">
             Explore my latest MERN Stack applications, responsive full-stack solutions,
             and interactive user interfaces. Use categories or search to filter projects.
           </p>
@@ -159,9 +167,9 @@ const Projects = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
           viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12 bg-[#0F172A]/80 border border-cyan-500/20 p-4 md:p-5 rounded-2xl backdrop-blur-xl shadow-xl"
+          className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white border border-black/8 p-4 md:p-5 rounded-2xl shadow-sm"
         >
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 w-full md:w-auto">
@@ -169,10 +177,10 @@ const Projects = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-cyan-500 text-black shadow-[0_0_20px_rgba(34,211,238,0.4)] scale-105"
-                    : "bg-gray-800/80 text-gray-300 hover:text-cyan-400 hover:bg-gray-800"
+                    ? "bg-[#111111] text-white shadow-sm"
+                    : "bg-[#F3F4F6] text-[#374151] hover:bg-[#E5E7EB] hover:text-[#111111]"
                 }`}
               >
                 {cat}
@@ -182,18 +190,18 @@ const Projects = () => {
 
           {/* Real-time Search Box */}
           <div className="relative w-full md:w-72">
-            <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
+            <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7280] text-lg" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title or tech..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-gray-900/90 border border-cyan-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F8F8F8] border border-black/10 text-[#111111] placeholder-[#9CA3AF] text-sm focus:outline-none focus:border-[#111111] transition"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#111111]"
               >
                 <HiX />
               </button>
@@ -202,10 +210,10 @@ const Projects = () => {
         </motion.div>
 
         {/* Results Counter & Slider Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-gray-400 mb-6 px-1 gap-4">
+        <div className="flex flex-wrap items-center justify-between text-xs text-[#52525B] mb-6 px-1 gap-4">
           <div className="flex items-center gap-4">
             <span>
-              Showing <strong className="text-cyan-400">{filteredProjects.length}</strong> of {projects.length} projects
+              Showing <strong className="text-[#111111]">{filteredProjects.length}</strong> of {projects.length} projects
             </span>
             {(selectedCategory !== "All" || searchQuery) && (
               <button
@@ -213,7 +221,8 @@ const Projects = () => {
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="text-cyan-400 hover:underline cursor-pointer"
+                className="font-semibold hover:underline cursor-pointer"
+                style={{ color: "var(--accent-strong)" }}
               >
                 Reset Filters
               </button>
@@ -227,25 +236,25 @@ const Projects = () => {
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
                 aria-label="Previous Slide"
-                className={`p-2.5 rounded-xl border transition-all duration-300 flex items-center justify-center ${
+                className={`p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-center ${
                   currentIndex === 0
-                    ? "border-gray-800 text-gray-600 bg-gray-900/40 cursor-not-allowed"
-                    : "border-cyan-500/30 bg-gray-800/80 text-cyan-400 hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] cursor-pointer"
+                    ? "border-black/10 text-black/25 bg-white/50 cursor-not-allowed"
+                    : "border-black/10 bg-white text-[#111111] hover:bg-[#111111] hover:text-white cursor-pointer shadow-2xs"
                 }`}
               >
                 <HiChevronLeft className="w-5 h-5" />
               </button>
-              <span className="text-sm font-semibold text-gray-300">
-                <span className="text-cyan-400">{currentIndex + 1}</span> / {totalPages}
+              <span className="text-sm font-semibold text-[#111111]">
+                {currentIndex + 1} / {totalPages}
               </span>
               <button
                 onClick={handleNext}
                 disabled={currentIndex >= totalPages - 1}
                 aria-label="Next Slide"
-                className={`p-2.5 rounded-xl border transition-all duration-300 flex items-center justify-center ${
+                className={`p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-center ${
                   currentIndex >= totalPages - 1
-                    ? "border-gray-800 text-gray-600 bg-gray-900/40 cursor-not-allowed"
-                    : "border-cyan-500/30 bg-gray-800/80 text-cyan-400 hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] cursor-pointer"
+                    ? "border-black/10 text-black/25 bg-white/50 cursor-not-allowed"
+                    : "border-black/10 bg-white text-[#111111] hover:bg-[#111111] hover:text-white cursor-pointer shadow-2xs"
                 }`}
               >
                 <HiChevronRight className="w-5 h-5" />
@@ -256,14 +265,14 @@ const Projects = () => {
 
         {/* Projects Slider Container */}
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 bg-[#0F172A]/40 rounded-2xl border border-dashed border-cyan-500/20">
-            <p className="text-gray-400 text-lg mb-4">No projects match your current search criteria.</p>
+          <div className="text-center py-16 bg-white/80 rounded-2xl border border-dashed border-black/15">
+            <p className="text-[#52525B] text-lg mb-4">No projects match your current search criteria.</p>
             <button
               onClick={() => {
                 setSelectedCategory("All");
                 setSearchQuery("");
               }}
-              className="px-5 py-2.5 rounded-xl bg-cyan-500 text-black font-semibold hover:bg-cyan-400 transition cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#111111] text-white font-semibold hover:bg-[#27272A] transition cursor-pointer"
             >
               Clear Search &amp; Filters
             </button>
@@ -307,8 +316,8 @@ const Projects = () => {
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all duration-300 rounded-full cursor-pointer ${
                   currentIndex === idx
-                    ? "w-8 h-3 bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.6)]"
-                    : "w-3 h-3 bg-gray-700 hover:bg-cyan-500/50"
+                    ? "w-8 h-3 bg-[#111111]"
+                    : "w-3 h-3 bg-black/20 hover:bg-black/40"
                 }`}
               />
             ))}

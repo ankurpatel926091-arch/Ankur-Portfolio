@@ -18,7 +18,7 @@ const Home = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="bg-[#0B1120] text-white overflow-x-hidden relative min-h-screen">
+    <div className="bg-[var(--bg-base)] text-[#111111] overflow-x-hidden relative min-h-screen">
       <Navbar
         onOpenTerminal={() => setIsTerminalOpen(true)}
         onOpenResume={() => setIsResumeOpen(true)}

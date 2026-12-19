@@ -7,65 +7,69 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#08111F] py-28 text-white"
+      className="relative overflow-hidden py-24 text-[#111111]"
+      style={{ backgroundColor: "var(--bg-peach)" }}
     >
       {/* Background */}
       <ContactBackground />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <span className="uppercase tracking-[5px] text-cyan-400 font-semibold">
+          <span
+            className="uppercase tracking-[4px] font-semibold text-xs"
+            style={{ color: "var(--accent-strong)" }}
+          >
             Get In Touch
           </span>
 
-          <h2 className="mt-5 text-4xl md:text-5xl xl:text-6xl font-bold">
-            Contact{" "}
-            <span className="text-cyan-400">
-              Me
-            </span>
+          <h2 className="mt-3 text-4xl md:text-5xl xl:text-6xl font-bold text-[#111111]">
+            <span className="relative inline-block">
+              <span
+                className="absolute -left-2.5 top-1 w-9 h-9 md:w-11 md:h-11 rounded-full -z-10"
+                style={{ backgroundColor: "var(--accent)" }}
+              ></span>
+              Contact
+            </span>{" "}
+            Me
           </h2>
 
-          <p className="mt-6 max-w-3xl mx-auto text-gray-400 leading-8">
+          <p className="mt-5 max-w-3xl mx-auto text-[#52525B] leading-7">
             Have a project in mind, internship opportunity, freelance work
-            or just want to say hello? I'd love to hear from you.
+            or just want to say hello? I&apos;d love to hear from you.
           </p>
         </motion.div>
 
         {/* Contact Content */}
-        <div className="grid lg:grid-cols-2 gap-12">
-
+        <div className="grid lg:grid-cols-2 gap-10">
           {/* Left */}
           <motion.div
-            initial={{ opacity: 0, x: -80 }}
+            initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-8"
+            className="rounded-3xl border border-black/8 bg-white p-8 shadow-sm"
           >
             <ContactInfo />
           </motion.div>
 
           {/* Right */}
           <motion.div
-            initial={{ opacity: 0, x: 80 }}
+            initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-8"
+            className="rounded-3xl border border-black/8 bg-white p-8 shadow-sm"
           >
             <ContactForm />
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );

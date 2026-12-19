@@ -31,7 +31,10 @@ const FooterLinks = () => {
         <div key={section.title}>
           <h3 className="text-base font-bold text-white mb-4 relative inline-block">
             {section.title}
-            <span className="absolute left-0 -bottom-1.5 w-6 h-0.5 rounded-full bg-cyan-400"></span>
+            <span
+              className="absolute left-0 -bottom-1.5 w-6 h-0.5 rounded-full"
+              style={{ backgroundColor: "var(--accent)" }}
+            ></span>
           </h3>
 
           <ul className="space-y-2.5">
@@ -39,13 +42,13 @@ const FooterLinks = () => {
               <li key={link.name}>
                 <a
                   href={link.href || "#"}
-                  className="group flex items-center gap-2 text-xs sm:text-sm text-gray-400 hover:text-cyan-400 transition-colors duration-200"
+                  className="group flex items-center gap-2 text-xs sm:text-sm text-gray-400 hover:text-white transition-colors duration-200"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 scale-0 group-hover:scale-100 transition-transform duration-200"></span>
-                  <span className="relative">
-                    {link.name}
-                    <span className="absolute left-0 -bottom-0.5 h-[1.5px] w-0 bg-cyan-400 transition-all duration-200 group-hover:w-full"></span>
-                  </span>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full scale-0 group-hover:scale-100 transition-transform duration-200"
+                    style={{ backgroundColor: "var(--accent)" }}
+                  ></span>
+                  <span className="relative">{link.name}</span>
                 </a>
               </li>
             ))}
